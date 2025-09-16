@@ -31,3 +31,29 @@ Constraints:
 1 <= s.length <= 104
 s contains English letters (upper-case and lower-case), digits, and spaces ' '.
 There is at least one word in s.
+
+
+
+code:
+class Solution {
+    // Recursive helper
+    private String reverse(String[] words, int index) {
+        if (index >= words.length) return "";
+        if (index == words.length - 1) {
+            return words[index];
+        }
+        String rest = reverse(words, index + 1);
+        return rest + " " + words[index];
+    }
+
+    public String reverseWords(String s) {
+        if (s == null) return "";
+        s = s.trim();
+        if (s.isEmpty()) return "";
+
+        String[] words = s.split("\\s+");
+        return reverse(words, 0);
+    }
+}
+
+
